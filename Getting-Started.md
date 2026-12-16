@@ -1,7 +1,14 @@
 # Getting started
 
-Add `Honu.OData.Xpo`, `Honu.OData.EntityFrameworkCore` or both (each brings `Honu.OData.Core`) and register the
-services:
+Add `Honu.OData.Xpo`, `Honu.OData.EntityFrameworkCore` or both (each brings `Honu.OData.Core`). The packages are
+in preview, so `--prerelease` is needed:
+
+```
+dotnet add package Honu.OData.Xpo --prerelease
+dotnet add package Honu.OData.EntityFrameworkCore --prerelease
+```
+
+Then register the services:
 
 ```csharp
 builder.Services.AddControllers().AddHonuOData(odata => odata

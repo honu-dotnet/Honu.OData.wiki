@@ -21,6 +21,9 @@ Every published entity type gets these requests:
 * `Nav@odata.bind` to an abstract entity type works: the reference is read as a concrete derived type. The body
   itself still needs `@odata.type` for an abstract type.
 * An invalid body returns 400 with the reason (e.g. unknown enum member), not only "The input was not valid".
+* `$ref` body: `@odata.id` is an absolute URI (`{"@odata.id": "http://host/odata/crm/Tags(1)"}`). A relative one
+  (`"Tags(1)"`) is resolved only together with `"@odata.context": "http://host/odata/crm/$metadata#$ref"`, as OData
+  JSON requires; without it the request returns 400.
 
 ## Limitations
 
